@@ -27,7 +27,7 @@ MAX_POOLS = 64
 MAX_HOPS_LIMIT = 4
 MINIMUM_LIQUIDITY = 1_000
 
-_AMOUNT_RE = re.compile(r"^(0|[1-9][0-9]*)$")
+_AMOUNT_RE = re.compile(r"(0|[1-9][0-9]*)")
 
 
 class PoolProofError(ValueError):
@@ -71,7 +71,9 @@ def parse_amount(value: object, name: str = "amount") -> int:
     elif isinstance(value, str):
         if len(value) > 78:
             raise InvalidAmount(f"{name} has too many digits")
-        if not _AMOUNT_RE.match(value):
+        # fullmatch, not match with $: $ also matches before a trailing
+        # newline, which would let "10\n" through as an amount.
+        if not _AMOUNT_RE.fullmatch(value):
             raise InvalidAmount(f"{name} is not a plain decimal integer: {value!r}")
         amount = int(value)
     else:
