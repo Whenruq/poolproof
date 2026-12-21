@@ -1,0 +1,1 @@
+{"amount_out":"1000000000","pool":{"fee_bps":30,"reserve_a":"1000000000000000000000","reserve_b":"3000000000000","token_a":"WETH","token_b":"USDC"},"slippage_bps":50,"token_in":"WETH"}
